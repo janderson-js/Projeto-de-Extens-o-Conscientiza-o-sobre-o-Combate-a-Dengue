@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+
+  <link rel="icon" type="image/png" href="img/mosquito-icon.jpg"/>
+
+  <title>Dengue: Informação é a melhor prevenção</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Meu css -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Feather icons -->
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+
+<body class="bg-light">
+
+  <!-- Exibe uma navbar Bootstrap -->
+  <noscript>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-danger" href="#">Mosquito Alert</a>
+      </div>
+    </nav>
+  </noscript>
+
+  <!-- HERO -->
+  <header class="py-5" style="background: linear-gradient(90deg,#dc2626,#ef4444);">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-md-6 text-white">
+          <h1 class="display-6 fw-bold">Dengue: Informação é a melhor prevenção</h1>
+          <p class="lead">Saiba quais estados estão mais afetados e aprenda ações práticas para se proteger.</p>
+          <div class="d-flex flex-column flex-sm-row gap-2">
+            <a href="#stats" class="btn btn-light btn-lg text-danger fw-semibold">Veja os dados</a>
+            <a href="#prevencao" class="btn btn-outline-light btn-lg fw-semibold">Como prevenir</a>
+          </div>
+        </div>
+
+        <div class="col-md-6 text-center">
+          <img src="img/mosquito.webp" alt="Mosquito Aedes aegypti" class="img-fluid hero-img shadow">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION ESTADOS AFETADOS -->
+  <section id="stats" class="py-5 bg-white">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-4 text-primary-emphasis">Estados mais afetados pela dengue em 2025</h2>
+      <div id="mapa-dengue" class="mb-3" role="region" aria-label="Mapa de dengue"></div>
+      <p class="text-center text-muted small">Fonte: Ministério da Saúde — Dados atualizados em Janeiro 2025</p>
+    </div>
+  </section>
+
+  <!-- SECTION TIPOS DE VIRUS -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5 text-primary-emphasis">Conheça os 4 tipos do vírus da dengue</h2>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        <!-- Card 1 -->
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <h5 class="card-title fw-bold text-center text-primary mb-4">Dengue Tipo 1 - DENV-1</h5>
+              <p class="card-text text-center">Associada a surtos em várias regiões; atenção aos sintomas clássicos.</p>
+              <a href="#tipos-dengue"><button class="btn btn-primary w-100">Saber mais</button></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <h5 class="card-title fw-bold text-center text-primary mb-4">Dengue Tipo 2 - DENV-2</h5>
+              <p class="card-text text-center">Pode causar formas mais graves em reinfecções. Vacile não.</p>
+              <a href="#tipos-dengue"><button class="btn btn-primary w-100">Saber mais</button></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <h5 class="card-title fw-bold text-center text-primary mb-4">Dengue Tipo 3 - DENV-3</h5>
+              <p class="card-text text-center">Observa-se em diferentes ciclos regionais — monitoramento é chave.</p>
+              <a href="#tipos-dengue"><button class="btn btn-primary w-100">Saber mais</button></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <h5 class="card-title fw-bold text-center text-primary mb-4">Dengue Tipo 4 - DENV-4</h5>
+              <p class="card-text text-center">Menos comum, mas não menos importante — proteção sempre.</p>
+              <a href="#tipos-dengue"><button class="btn btn-primary w-100">Saber mais</button></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION SINTOMAS -->
+  <section id="sintomas" class="py-5 bg-white">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-4 text-primary-emphasis">Fique atento aos sintomas</h2>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="p-4 rounded-3 border bg-danger bg-opacity-10 h-100">
+            <h3 class="h5 text-danger d-flex align-items-center mb-3">
+              <i data-feather="alert-circle" class="me-2"></i> Sinais de alerta (procure um médico)
+            </h3>
+            <ul class="mb-0">
+              <li>Sangramentos (nariz, gengivas)</li>
+              <li>Dor abdominal intensa e contínua</li>
+              <li>Vômitos persistentes</li>
+              <li>Tontura ou desmaio</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="p-4 rounded-3 border bg-warning bg-opacity-10 h-100 ">
+            <h3 class="h5 text-warning d-flex align-items-center mb-3">
+              <i data-feather="alert-octagon" class="me-2"></i> Sintomas comuns
+            </h3>
+            <ul class="mb-0">
+              <li>Febre alta (39°C a 40°C)</li>
+              <li>Dor muscular e articular intensa</li>
+              <li>Dor de cabeça e atrás dos olhos</li>
+              <li>Manchas vermelhas na pele</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION DE DESCRIÇÃO DE CADA TIPO DE VIRUS DA DENGUE -->
+  <section id="tipos-dengue" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="fw-bold mb-4 text-center text-primary-emphasis">
+        Tipos de Dengue
+      </h2>
+
+      <div class="row gy-4">
+
+        <!-- Dengue 1 -->
+        <div class="col-md-6 d-flex">
+          <div class="p-4 border rounded bg-white" style="border-color: #ffb3b3;">
+            <h5 class="fw-semibold text-primary">Dengue Tipo 1</h5>
+            <p class="text-body mt-2 ">
+              Dengue Sorotipo 1 (DENV-1): Este sorotipo é frequentemente associado às primeiras epidemias de dengue em
+              muitas regiões.
+              A infecção por DENV-1 geralmente leva à forma clássica da doença, conhecida como Dengue Clássica. Os
+              sintomas típicos
+              incluem febre alta de início súbito, dor de cabeça intensa, dor atrás dos olhos, dores musculares e nas
+              articulações
+              (o que lhe rendeu o apelido de "febre quebra-ossos") e, por vezes, erupções cutâneas. Embora a maioria dos
+              casos de DENV-1
+              seja branda e autolimitada, ela pode evoluir para formas mais graves, especialmente em infecções
+              secundárias.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dengue 2 -->
+        <div class="col-md-6 d-flex">
+          <div class="p-4 border rounded bg-white" style="border-color: #ffb3b3;">
+            <h5 class="fw-semibold text-primary">Dengue Tipo 2</h5>
+            <p class="text-body mt-2">
+              Dengue Sorotipo 2 (DENV-2): O DENV-2 é historicamente um dos sorotipos mais prevalentes e é
+              consistentemente
+              associado a um risco significativamente maior de evoluir para as formas graves da doença, como a Dengue
+              Hemorrágica
+              e a Síndrome do Choque da Dengue (SCD), especialmente durante uma infecção secundária (após uma primeira
+              infecção
+              por um sorotipo diferente). A segunda infecção por DENV-2, em particular, é considerada um fator de risco
+              crítico
+              devido ao fenômeno do Aumento Dependente de Anticorpos (ADE), onde os anticorpos da infecção primária, em
+              vez de
+              proteger, facilitam a entrada e replicação do novo vírus em células imunológicas.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dengue 3 -->
+        <div class="col-md-6 d-flex">
+          <div class="p-4 border rounded bg-white" style="border-color: #ffb3b3;">
+            <h5 class="fw-semibold text-primary">Dengue Tipo 3</h5>
+            <p class="text-body mt-2 ">
+              Dengue Sorotipo 3 (DENV-3): O DENV-3 ganhou notoriedade em muitos países por
+              estar associado a grandes epidemias e um aumento substancial na incidência
+              de casos graves e de mortalidade após a sua reintrodução ou introdução em
+              populações previamente expostas aos outros sorotipos. Assim como o DENV-2,
+              este sorotipo tem um potencial notável de causar as formas mais sérias da
+              doença, como a hemorrágica, especialmente quando se trata de uma infecção
+              secundária. As manifestações clínicas iniciais são semelhantes aos outros
+              tipos, mas a progressão para quadros de sangramento e choque requer vigilância
+              clínica redobrada.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dengue 4 -->
+        <div class="col-md-6 d-flex">
+          <div class="p-4 border rounded bg-white" style="border-color: #ffb3b3;">
+            <h5 class="fw-semibold text-primary">Dengue Tipo 4</h5>
+            <p class="text-body mt-2">
+              Dengue Sorotipo 4 (DENV-4): O DENV-4 é, em geral, o sorotipo que tem sido
+              historicamente ligado a epidemias de menor porte e que, em muitas regiões,
+              se manifesta com casos de gravidade potencialmente menor, embora seja crucial
+              ressaltar que todos os sorotipos têm a capacidade de causar a forma grave da
+              dengue. A vigilância epidemiológica e a atenção clínica são igualmente importantes
+              para DENV-4, pois a infecção secundária por este tipo ainda representa um risco de
+              agravamento. Sua circulação contínua contribui para a complexa dinâmica de imunidade
+              e risco de doença grave na população.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION DE PREVENÇÃO -->
+  <section id="prevencao" class="py-5"
+    style="background: linear-gradient(90deg,#16a34a,#22c55e); color: #fff; margin-bottom: 0px;">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-4">Evite o mosquito, evite a dengue!</h2>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col">
+          <div class="p-4 rounded-3 bg-white bg-opacity-15 h-100">
+            <div class="mb-3 d-flex justify-content-center">
+              <i class="text-success" data-feather="droplet" width="60" height="60"></i>
+            </div>
+            <h5 class="fw-semibold text-success">Elimine água parada</h5>
+            <p class="mb-0 text-body">Vasos, pneus, garrafas e outros recipientes podem acumular água e virar
+              criadouros.</p>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="p-4 rounded-3 bg-white bg-opacity-15 h-100">
+            <div class="mb-3 d-flex justify-content-center">
+              <i class="text-success" data-feather="trash-2" width="60" height="60"></i>
+            </div>
+            <h5 class="fw-semibold text-success">Descarte corretamente</h5>
+            <p class="mb-0 text-body">Lixo exposto e entulho também vira foco. Mantenha áreas limpas.</p>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="p-4 rounded-3 bg-white bg-opacity-15 h-100">
+            <div class="mb-3 d-flex justify-content-center">
+              <i class="bi bi-shield text-success" width="60" height="60"></i>
+            </div>
+            <h5 class="fw-semibold text-success">Proteja pessoas vulneráveis</h5>
+            <p class="mb-0 text-body">Idosos, crianças e quem tem comorbidade merecem atenção redobrada.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="py-5" style="background-color: #fff;">
+    <div class="container">
+
+      <h2 class="fw-bold text-center mb-5" style="color: #b30000;">
+        Evite o mosquito, evite a dengue!
+      </h2>
+
+      <div class="d-flex flex-column gap-4">
+
+        <!-- TÓPICO 1 ----------------------------------------------------->
+        <div class="row g-4 p-4 border rounded" style="border-color: #ffb3b3;">
+
+          <!-- IMAGEM -->
+          <div class="col-md-4">
+            <div class="image-wrapper">
+              <img src="img/elimine-agua-parada.png" alt="Ilustração" class="img-fluid topic-img">
+            </div>
+          </div>
+
+          <!-- Texto -->
+          <div class="col-md-8">
+            <h4 class="fw-bold mb-3" style="color: #b30000;">
+              💧 Elimine Água Parada
+            </h4>
+            <p class="text-body">
+              A remoção de água parada é a estratégia mais importante contra o mosquito <strong>Aedes aegypti</strong>.
+              Ele coloca ovos em qualquer acúmulo de água limpa — até em tampas de garrafa.
+              Uma simples vistoria semanal pode interromper o ciclo de vida do mosquito.
+            </p>
+
+            <p class="text-body"><strong>Faça um checklist semanal:</strong></p>
+
+            <ul class="text-body ps-3">
+              <li><strong>Vasos:</strong> esvazie pratinhos e preencha com areia grossa.</li>
+              <li><strong>Caixas d'água:</strong> mantenha sempre tampadas e limpe regularmente.</li>
+              <li><strong>Pneus e garrafas:</strong> descarte ou mantenha em locais cobertos.</li>
+              <li><strong>Calhas e ralos:</strong> limpe para evitar acúmulo de água.</li>
+              <li><strong>Piscinas:</strong> mantenha tratadas ou esvazie corretamente.</li>
+            </ul>
+
+            <p class="text-body mt-2">
+              <strong>Dica vital:</strong> os ovos ficam grudados nas paredes dos recipientes.
+              Por isso, **esfregar as laterais** é essencial para eliminar completamente o criadouro.
+            </p>
+          </div>
+        </div>
+
+        <!-- TÓPICO 2 ----------------------------------------------------->
+        <div class="row g-4 p-4 border rounded" style="border-color: #ffb3b3;">
+
+          <!-- IMAGEM -->
+          <div class="col-md-4">
+            <div class="image-wrapper">
+              <img src="img/descarte de lixo.png" alt="Ilustração" class="img-fluid topic-img">
+            </div>
+          </div>
+
+          <!-- Texto -->
+          <div class="col-md-8">
+            <h4 class="fw-bold mb-3" style="color: #b30000;">
+              🗑️ Descarte Corretamente
+            </h4>
+            <p class="text-body">
+              Objetos descartados de forma inadequada acumulam água e se tornam locais perfeitos
+              para a proliferação do mosquito. Lixo acumulado significa risco multiplicado de dengue.
+            </p>
+
+            <ul class="text-body ps-3">
+              <li><strong>Garrafas:</strong> sempre viradas para baixo ou bem tampadas.</li>
+              <li><strong>Lixo doméstico:</strong> mantenha ensacado e fechado.</li>
+              <li><strong>Pneus:</strong> entregue a pontos de coleta ou mantenha em locais secos.</li>
+              <li><strong>Embalagens e potes:</strong> descarte em lixeiras protegidas da chuva.</li>
+            </ul>
+
+            <p class="text-body mt-2">
+              Cada item descartado corretamente reduz um possível foco do mosquito
+              e ajuda a proteger toda a comunidade.
+            </p>
+          </div>
+        </div>
+
+        <!-- TÓPICO 3 ----------------------------------------------------->
+        <div class="row g-4 p-4 border rounded" style="border-color: #ffb3b3;">
+
+          <!-- IMAGEM -->
+          <div class="col-md-4">
+            <div class="image-wrapper">
+              <img src="img/proteja pessoas.png" alt="Ilustração" class="img-fluid topic-img">
+            </div>
+          </div>
+
+          <!-- Texto -->
+          <div class="col-md-8">
+            <h4 class="fw-bold mb-3" style="color: #b30000;">
+              🛡️ Proteja Pessoas Vulneráveis
+            </h4>
+            <p class="text-body">
+              Gestantes, idosos, crianças e pessoas com doenças crônicas precisam de atenção especial,
+              pois têm maior risco de desenvolver complicações causadas pela dengue.
+            </p>
+
+            <ul class="text-body ps-3">
+              <li><strong>Use repelente:</strong> aplique nas áreas expostas da pele.</li>
+              <li><strong>Use telas:</strong> coloque em portas, janelas e berços.</li>
+              <li><strong>Mantenha ambientes arejados:</strong> dificulta a ação do mosquito.</li>
+              <li><strong>Atenção aos sintomas:</strong> febre alta, dores intensas e vômitos exigem avaliação médica.
+              </li>
+            </ul>
+
+            <p class="text-body mt-2">
+              Pequenas ações diárias reduzem drasticamente o risco e aumentam a segurança dos mais vulneráveis.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <footer class="py-5 mt-0">
+    <div class="container">
+
+      <div class="row gy-4">
+
+        <!-- Título + descrição -->
+        <div class="col-md-4">
+          <h3 class="fw-bold">Dengue: Informação é a melhor prevenção</h3>
+          <p class="mt-2">
+            Conscientização, prevenção e informação para reduzir os casos de dengue no Brasil.
+          </p>
+        </div>
+
+        <!-- Links rápidos -->
+        <div class="col-md-4">
+          <h5 class="fw-semibold mb-3">Informações</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#sintomas" class="text-white text-decoration-none link-dark">Sintomas</a></li>
+            <li class="mb-2"><a href="#prevencao" class="text-white text-decoration-none link-dark">Prevenção</a></li>
+            <li class="mb-2"><a href="https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/mosquito"
+                class="text-white text-decoration-none link-dark">Ações da Comunidade</a></li>
+            <li class="mb-2"><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue/vacinacao"
+                class="text-white text-decoration-none link-dark">Postos de Saúde</a></li>
+          </ul>
+        </div>
+
+        <!-- Contato / Ajuda -->
+        <div class="col-md-4">
+          <h5 class="fw-semibold mb-3">Ajuda & Emergência</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-telephone-fill"></i> - Disque Saúde: 136</li>
+            <li class="mb-2"><a class="text-white text-decoration-none link-dark"
+                href="https://www.instagram.com/minsaude/"><i class="bi bi-instagram"></i> - @minsaude</a></li>
+            <li class="mb-2"><a class="text-white text-decoration-none link-dark"
+                href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue"><i class="bi bi-geo-fill"></i> -
+                Ministério da Saúde - Brasil</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-4 pt-3 text-center small academico">
+        © 2025 Projeto de extensão — Material acadêmico.
+      </div>
+
+    </div>
+  </footer>
+
+
+
+  <!-- SCRIPTS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Feather icons ativar -->
+  <script>feather.replace();</script>
+
+  <!-- App JS -->
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

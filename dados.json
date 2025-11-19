@@ -1,0 +1,164 @@
+[
+  {
+    "estado": "SP",
+    "casos": 585902,
+    "lat": -23.55,
+    "lng": -46.63
+  },
+  {
+    "estado": "RJ",
+    "casos": 742,
+    "lat": -22.90,
+    "lng": -43.17
+  },
+  {
+    "estado": "MG",
+    "casos": 109685,
+    "lat": -19.92,
+    "lng": -43.94
+  },
+  {
+    "estado": "BA",
+    "casos": 450,
+    "lat": -12.97,
+    "lng": -38.50
+  },
+  {
+    "estado": "RS",
+    "casos": 349,
+    "lat": -30.03,
+    "lng": -51.23
+  },
+  {
+    "estado": "AC",
+    "casos": 15682,
+    "lat": -9.97,
+    "lng": -67.81
+  },
+  {
+    "estado": "AL",
+    "casos": 100,
+    "lat": -9.67,
+    "lng": -35.73
+  },
+  {
+    "estado": "AP",
+    "casos": 100,
+    "lat": 0.03,
+    "lng": -51.07
+  },
+  {
+    "estado": "AM",
+    "casos": 226,
+    "lat": -3.10,
+    "lng": -60.02
+  },
+  {
+    "estado": "CE",
+    "casos": 166,
+    "lat": -3.72,
+    "lng": -38.54
+  },
+  {
+    "estado": "DF",
+    "casos": 638,
+    "lat": -15.79,
+    "lng": -47.88
+  },
+  {
+    "estado": "ES",
+    "casos": 5.100,
+    "lat": -20.31,
+    "lng": -40.34
+  },
+  {
+    "estado": "GO",
+    "casos": 46980,
+    "lat": -16.68,
+    "lng": -49.25
+  },
+  {
+    "estado": "MA",
+    "casos": 100,
+    "lat": -2.53,
+    "lng": -44.30
+  },
+  {
+    "estado": "MT",
+    "casos": 11957,
+    "lat": -15.60,
+    "lng": -56.10
+  },
+  {
+    "estado": "MS",
+    "casos": 386,
+    "lat": -20.47,
+    "lng": -54.62
+  },
+  {
+    "estado": "PA",
+    "casos": 347,
+    "lat": -1.45,
+    "lng": -48.49
+  },
+  {
+    "estado": "PB",
+    "casos": 181,
+    "lat": -7.12,
+    "lng": -34.87
+  },
+  {
+    "estado": "PR",
+    "casos": 80285,
+    "lat": -25.43,
+    "lng": -49.27
+  },
+  {
+    "estado": "PE",
+    "casos": 343,
+    "lat": -8.05,
+    "lng": -34.87
+  },
+  {
+    "estado": "PI",
+    "casos": 100,
+    "lat": -5.09,
+    "lng": -42.80
+  },
+  {
+    "estado": "RN",
+    "casos": 177,
+    "lat": -5.79,
+    "lng": -35.21
+  },
+  {
+    "estado": "RO",
+    "casos": 100,
+    "lat": -8.77,
+    "lng": -63.90
+  },
+  {
+    "estado": "RR",
+    "casos": 100,
+    "lat": 2.82,
+    "lng": -60.67
+  },
+  {
+    "estado": "SC",
+    "casos": 1700,
+    "lat": -27.59,
+    "lng": -48.55
+  },
+  {
+    "estado": "SE",
+    "casos": 100,
+    "lat": -10.91,
+    "lng": -37.07
+  },
+  {
+    "estado": "TO",
+    "casos": 205,
+    "lat": -10.18,
+    "lng": -48.33
+  }
+]
